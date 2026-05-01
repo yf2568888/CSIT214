@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { FLIGHTS, statusStyle } from "./data";
+import { FLIGHTS, statusStyle, type Flight } from "./data";
+import type { SearchQuery } from "./Hero";
 import SectionHeader from "./SectionHeader";
 import { s } from "./styles";
 
@@ -18,10 +19,12 @@ const HEADERS = [
 
 interface Props {
   subTitle: string;
+  searchQuery?: SearchQuery | null;
 }
 
-export default function ScheduleSection({ subTitle }: Props) {
+export default function ScheduleSection({ subTitle, searchQuery }: Props) {
   const navigate = useNavigate();
+  const visible = filterFlights(FLIGHTS, searchQuery);
   return (
     <section id="schedule-section" style={s.section}>
       <SectionHeader title="Today's Departures" sub={subTitle} />
@@ -37,7 +40,17 @@ export default function ScheduleSection({ subTitle }: Props) {
             </tr>
           </thead>
           <tbody>
-            {FLIGHTS.map((f, i) => (
+            {visible.length === 0 && (
+              <tr>
+                <td
+                  colSpan={HEADERS.length}
+                  style={{ ...s.td, textAlign: "center", padding: "32px 16px", color: "#64748b" }}
+                >
+                  No flights match your search. Try a different city or clear the From / To fields.
+                </td>
+              </tr>
+            )}
+            {visible.map((f, i) => (
               <tr key={f.id} style={{ ...s.tr, background: i % 2 === 0 ? "#fff" : "#f8fafc" }}>
                 <td style={{ ...s.td, ...s.tdBold }}>{f.id}</td>
                 <td style={s.td}>{f.from}</td>
@@ -78,4 +91,16 @@ export default function ScheduleSection({ subTitle }: Props) {
       </div>
     </section>
   );
+}
+
+function filterFlights(flights: Flight[], q: SearchQuery | null | undefined): Flight[] {
+  if (!q) return flights;
+  const from = q.from.trim().toLowerCase();
+  const to = q.to.trim().toLowerCase();
+  if (!from && !to) return flights;
+  return flights.filter((f) => {
+    const matchesFrom = !from || f.from.toLowerCase().includes(from);
+    const matchesTo = !to || f.to.toLowerCase().includes(to);
+    return matchesFrom && matchesTo;
+  });
 }

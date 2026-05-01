@@ -13,14 +13,11 @@ import { clearUser, loadUser } from "../types/auth";
 export default function HomePage() {
   const navigate = useNavigate();
   const [user] = useState(() => loadUser()?.account ?? "Guest");
-  const [searchSummary, setSearchSummary] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState<SearchQuery | null>(null);
 
   const handleSearch = (q: SearchQuery) => {
-    if (q.from || q.to) {
-      setSearchSummary(`Results for ${q.from || "Any"} → ${q.to || "Any"} · ${q.date}`);
-    } else {
-      setSearchSummary(null);
-    }
+    const hasFilter = Boolean(q.from.trim() || q.to.trim());
+    setSearchQuery(hasFilter ? q : null);
     window.setTimeout(() => {
       document
         .getElementById("schedule-section")
@@ -33,15 +30,17 @@ export default function HomePage() {
     navigate("/");
   };
 
+  const subTitle = searchQuery
+    ? `Results for ${searchQuery.from || "Any"} → ${searchQuery.to || "Any"} · ${searchQuery.date}`
+    : "Live departure board — all times local";
+
   return (
     <div style={s.page}>
       <Navbar user={user} onSignOut={handleSignOut} />
       <Hero onSearch={handleSearch} />
       <PromoSection />
       <DestinationSection />
-      <ScheduleSection
-        subTitle={searchSummary ?? "Live departure board — all times local"}
-      />
+      <ScheduleSection subTitle={subTitle} searchQuery={searchQuery} />
       <WhySection />
       <SiteFooter />
     </div>
