@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { FLIGHTS, statusStyle } from "./data";
 import SectionHeader from "./SectionHeader";
 import { s } from "./styles";
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function ScheduleSection({ subTitle }: Props) {
+  const navigate = useNavigate();
   return (
     <section id="schedule-section" style={s.section}>
       <SectionHeader title="Today's Departures" sub={subTitle} />
@@ -61,7 +63,11 @@ export default function ScheduleSection({ subTitle }: Props) {
                   </span>
                 </td>
                 <td style={s.td}>
-                  <button type="button" style={s.bookBtn}>
+                  <button
+                    type="button"
+                    style={s.bookBtn}
+                    onClick={() => navigate(`/booking/${f.id}`)}
+                  >
                     Book
                   </button>
                 </td>
