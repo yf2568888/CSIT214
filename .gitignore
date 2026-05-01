@@ -18,6 +18,11 @@ coverage/
 *.out
 vendor/
 
+# Embedded UI bundle — vite writes here on `make build-frontend`.
+# Keep the directory (placeholder file) but ignore everything inside it.
+internal/static/dist/*
+!internal/static/dist/.gitkeep
+
 # IDE
 .vscode/
 .idea/

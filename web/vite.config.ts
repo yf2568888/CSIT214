@@ -3,6 +3,12 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // Embed-friendly output: the Go backend uses //go:embed all:dist on
+    // internal/static/dist, so vite must write the bundle there.
+    outDir: "../internal/static/dist",
+    emptyOutDir: true,
+  },
   server: {
     port: 5173,
     proxy: {
