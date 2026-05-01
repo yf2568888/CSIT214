@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Node / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+build/
+coverage/
+
+# Go
+/bin/
+*.exe
+*.test
+*.out
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.log
+
+# AI / tooling artefacts (never commit)
+.claude/
+.playwright-mcp/
+CLAUDE.md
